@@ -1,9 +1,10 @@
-name: Install 2027 LIFE files
+
+name: Install 2027 LIFE
 
 on:
   push:
     paths:
-      - '2027_LIFE_v18.zip
+      - '2027_LIFE_v18.zip'
 
 permissions:
   contents: write
@@ -12,7 +13,7 @@ jobs:
   unpack:
     runs-on: ubuntu-latest
     steps:
-      - name: Get repository
+      - name: Checkout repository
         uses: actions/checkout@v4
 
       - name: Unpack application
@@ -25,5 +26,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Install 2027 LIFE v15"
+          git diff --cached --quiet || git commit -m "Install 2027 LIFE v18"
           git push
+
