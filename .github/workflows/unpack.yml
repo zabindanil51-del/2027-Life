@@ -3,7 +3,7 @@ name: Install 2027 LIFE files
 on:
   push:
     paths:
-      - '2027_LIFE_v15_PWA.zip'
+      - '2027_LIFE_v18.zip
 
 permissions:
   contents: write
@@ -17,8 +17,8 @@ jobs:
 
       - name: Unpack application
         run: |
-          unzip -o 2027_LIFE_v15_PWA.zip -d .
-          rm 2027_LIFE_v15_PWA.zip
+          unzip -o 2027_LIFE_v18.zip -d .
+          rm 2027_LIFE_v18.zip
 
       - name: Save application files
         run: |
