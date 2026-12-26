@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101329"><link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css">
+<title>2027 LIFE</title>
+</head>
+<body>
+<header class="top"><div><small>ТВОЯ ИСТОРИЯ</small><h1>2027 <span>LIFE</span></h1></div><div class="year">✦ 2027</div></header>
+<main>
+<section class="hero"><div class="eyebrow">ТВОЙ ГОД · ТВОИ ПРАВИЛА</div><h2>Сделай этот год<br><span>своим.</span></h2><p>Маленькие шаги каждый день превращаются в большие перемены.</p><div class="progress"><div><b>Прогресс года</b><strong id="yearPct">0%</strong></div><div class="bar"><i id="yearBar"></i></div></div></section>
+<nav class="tabs"><button class="active" data-tab="home">Обзор</button><button data-tab="goals">Цели</button><button data-tab="diary">Дневник</button><button data-tab="growth">Рост</button></nav>
+<section id="home" class="page active"><div class="sectionhead"><div><small>ТВОЙ ФОКУС</small><h2>Панель года</h2></div><span class="spark">✦</span></div><div class="stats"><article><small>Цели</small><b id="goalCount">0</b><span>всего</span></article><article><small>Записи</small><b id="diaryCount">0</b><span>в дневнике</span></article><article><small>Выполнено</small><b id="doneCount">0</b><span>целей</span></article></div><div class="panel"><h3>Быстрый старт</h3><p>Добавь первую цель или запиши, каким хочешь видеть свой 2027 год.</p><button class="primary" data-go="goals">Добавить цель <b>＋</b></button></div></section>
+<section id="goals" class="page"><div class="sectionhead"><div><small>ПЛАНИРУЙ И ДЕЙСТВУЙ</small><h2>Мои цели</h2></div></div><form id="goalForm" class="panel form"><label>Новая цель</label><input id="goalInput" maxlength="90" placeholder="Например: научиться новому..." required><button class="primary">Добавить цель ＋</button></form><div id="goalList" class="items"></div></section>
+<section id="diary" class="page"><div class="sectionhead"><div><small>СОХРАНЯЙ МОМЕНТЫ</small><h2>Мой дневник</h2></div></div><form id="diaryForm" class="panel form"><label>Запись дня</label><input id="diaryTitle" placeholder="Заголовок" maxlength="70" required><textarea id="diaryText" placeholder="Что сегодня произошло?" rows="4"></textarea><button class="primary">Сохранить запись ＋</button></form><div id="diaryList" class="items"></div></section>
+<section id="growth" class="page"><div class="sectionhead"><div><small>СТАНОВИСЬ СИЛЬНЕЕ</small><h2>Мой рост</h2></div></div><div class="panel"><h3>Твой прогресс начинается с действий</h3><p>Отмечай цели, записывай мысли и возвращайся сюда, чтобы видеть свой путь.</p><div class="quote">«Не обязательно быть лучше всех. Стань лучше, чем вчера».</div></div><button id="backup" class="secondary">Скачать резервную копию</button></section>
+</main><footer>2027 LIFE <span>Создавай свою историю ✦</span></footer>
+<script src="app.js"></script><script>if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});</script>
+</body></html>
