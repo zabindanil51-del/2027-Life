@@ -3,8 +3,6 @@ name: Install 2027 LIFE
 
 on:
   push:
-    paths:
-      - '2027_LIFE_v18.zip'
 
 permissions:
   contents: write
