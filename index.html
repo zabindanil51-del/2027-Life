@@ -407,7 +407,8 @@ async function refreshAppOnResume(){
   })();
   return resumeRefreshPromise;
 }
-window.addEventListener('pageshow',event=>{if(event.persisted)refreshAppOnResume()});
+window.addEventListener('pageshow',()=>refreshAppOnResume());
+window.addEventListener('focus',()=>refreshAppOnResume());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshAppOnResume()});
 async function backup(){try{let pics=await mediaAll();let arr=[];for(let x of pics){arr.push({...x,blobData:await blobToData(x.blob)});delete arr[arr.length-1].blob}let payload={data:d,photos:arr};let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));a.href=u;a.download='2027-LIFE-backup.json';a.click();URL.revokeObjectURL(u)}catch(e){toast('Не удалось создать копию')}}
 function blobToData(blob){return new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(blob)})}
@@ -418,7 +419,25 @@ async function askNotifications(){if(!('Notification'in window))return toast('Б
 function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=Date.now();d.events.forEach(e=>{if(!e.time||!e.reminder)return;let t=new Date(e.date+'T'+e.time).getTime()-e.reminder*60000,key=e.id+'-'+t;if(now>=t&&now<t+60000&&!d.sent.includes(key)){new Notification('2027 LIFE',{body:e.name+' · '+e.time});d.sent.push(key);localStorage.life2027v3=JSON.stringify(d)}})}
 $('dateLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});$('evDate').value=today();$('momentDate').value=today();$('weightDate').value=today();loadPalette();loadTheme();updateCameraAvailability();
 document.querySelectorAll('.choice input').forEach(i=>i.addEventListener('change',()=>i.parentElement.classList.toggle('selected',i.checked)));
-(async()=>{try{photosCache=await mediaAll()}catch(e){toast('Хранилище фотографий недоступно в этом режиме открытия файла')}renderAll();updateStorageInfo()})();let renderedDay=today();setInterval(()=>{checkReminders();let nowDay=today();if(nowDay!==renderedDay){renderedDay=nowDay;$('dateLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});renderAll()}},20000);
+(async()=>{
+  try{
+    const saved=localStorage.getItem('life2027v3');
+    if(saved){
+      const parsed=JSON.parse(saved);
+      d={...fresh(),...parsed};
+      d.taskArchive=d.taskArchive||[];
+      d.calendarArchive=d.calendarArchive||[];
+      d.mindMaps=d.mindMaps||{};
+    }
+    photosCache=await mediaAll();
+  }catch(e){
+    console.warn('Ошибка начальной загрузки данных',e);
+    toast('Не удалось полностью загрузить сохранённые данные');
+  }
+  $('dateLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+  renderAll();
+  updateStorageInfo();
+})();let renderedDay=today();setInterval(()=>{checkReminders();let nowDay=today();if(nowDay!==renderedDay){renderedDay=nowDay;$('dateLabel').textContent=new Date().toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});renderAll()}},20000);
 let lifeInstallPrompt=null;
 const lifeInstallButton=$('installAppBtn');
 function isLifeStandalone(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
