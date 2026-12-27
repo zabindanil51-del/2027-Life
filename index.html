@@ -225,7 +225,7 @@ body[data-theme="beige"] .nav button,body[data-theme="white"] .nav button{color:
 .day-progress-card{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:9px 0 14px;padding:16px;border-radius:23px;border:1px solid color-mix(in srgb,var(--accent) 34%,var(--line));background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 48%),linear-gradient(135deg,var(--panel),var(--panel2));overflow:hidden;position:relative}
 .day-progress-copy{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}.day-progress-copy>strong{font-size:17px;letter-spacing:-.3px}.day-progress-copy>span{font-size:10px;color:var(--muted);line-height:1.4}.day-progress-number{width:78px;height:78px;flex:0 0 78px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--accent),var(--violet));color:white;box-shadow:0 7px 22px color-mix(in srgb,var(--accent) 24%,transparent)}.day-progress-number b{font-size:22px;line-height:1}.day-progress-number small{font-size:7px;letter-spacing:1px;margin-top:5px;font-weight:900}.day-progress-segments{display:flex;gap:5px;align-items:center;margin-top:5px;min-height:28px;flex-wrap:wrap}.day-segment{height:26px;min-width:27px;flex:1;max-width:52px;border-radius:8px;background:color-mix(in srgb,var(--accent) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));display:grid;place-items:center;transition:background .25s,transform .25s}.day-segment i{font-style:normal;font-size:9px;font-weight:900;color:var(--muted)}.day-segment.is-done{background:linear-gradient(135deg,#24c99a,#159879);border-color:#29c99d;transform:translateY(-2px);box-shadow:0 4px 12px #1dbb8c33}.day-segment.is-done i{color:#fff}.day-segment.is-empty{opacity:.4;border-style:dashed}.day-segment-more{flex:0 0 auto;padding:0 8px;font-size:9px;color:var(--muted)}.day-progress-add{align-self:flex-start;border:0;background:transparent;color:var(--accent);font-size:10px;font-weight:900;padding:3px 0;margin-top:2px}
 .daily-diary{border-radius:22px}.diary-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:15px}.diary-date{white-space:nowrap;border:1px solid var(--line);border-radius:20px;padding:7px 10px;font-size:10px;color:var(--muted)}.daily-diary label{display:block;font-size:12px;font-weight:850;margin:9px 0 7px}.diary-area{width:100%;resize:vertical;min-height:88px;line-height:1.55;padding:12px 13px;font-size:13px;border-radius:15px;background:var(--panel2)}.diary-area::placeholder{color:var(--muted);opacity:.8}.idea-area{min-height:72px;border-color:color-mix(in srgb,var(--accent) 40%,var(--line))}
-.theme-swatch .swatch-christmas{display:grid;place-items:center;font-style:normal;font-size:23px;background:linear-gradient(135deg,#143d2c,#b62e42 58%,#d9b45f)!important;color:white}
+.theme-swatch .swatch-christmas{display:grid;place-items:center;font-style:normal;font-size:23px;background:linear-gradient(135deg,#16734a,#c92e48 55%,#f2c65e)!important;color:white}
 body[data-theme="christmas"]{--bg:#081a13;--panel:#10271e;--panel2:#173629;--line:#315b43;--muted:#a7c5b1;--txt:#f5f3e8;--violet:#d6ad58;--accent:#d94755;--blue:#5dbd8a;--mint:#5ecb8d;background:radial-gradient(ellipse at 15% 0%,#1a493322,transparent 38%),radial-gradient(ellipse at 90% 30%,#a82d3820,transparent 35%),linear-gradient(150deg,#07170f,#0d2119 55%,#101b18)}
 body[data-theme="christmas"] .card,body[data-theme="christmas"] .event,body[data-theme="christmas"] .historyitem,body[data-theme="christmas"] .exercise{background:linear-gradient(145deg,#112c20,#10251d);border-color:#315b43;box-shadow:0 8px 25px #0003}
 body[data-theme="christmas"] .nav{background:#0c2019ed;border-color:#3a6249}body[data-theme="christmas"] .nav button{color:#d9e8db}
@@ -237,13 +237,102 @@ body[data-theme="christmas"] .page#home{background-image:radial-gradient(circle 
 @media(max-width:360px){.day-progress-number{width:66px;height:66px;flex-basis:66px}.day-progress-number b{font-size:19px}.day-progress-card{padding:13px}.day-progress-copy>strong{font-size:15px}}
 
 .danger-zone{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px;padding-top:12px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}.danger-link{border:0;background:transparent;color:var(--muted);font-size:10px;text-decoration:underline;padding:5px}
+
+/* v27 — vivid Christmas atmosphere */
+body[data-theme="christmas"]{
+ --bg:#160b13;--panel:#28131d;--panel2:#351824;--line:#70404a;--muted:#e1b9ad;--txt:#fff4e5;
+ --violet:#f4c96b;--accent:#e64c59;--blue:#4bc28a;--mint:#72d6a0;
+ background:
+ radial-gradient(ellipse at 12% 5%,#e83f4c30,transparent 32%),
+ radial-gradient(ellipse at 92% 28%,#e7b84a20,transparent 30%),
+ linear-gradient(155deg,#130a12 0%,#24101a 48%,#10251d 100%);
+}
+body[data-theme="christmas"] .card,body[data-theme="christmas"] .event,body[data-theme="christmas"] .historyitem,body[data-theme="christmas"] .exercise{
+ background:linear-gradient(145deg,#351a25,#24131c);border-color:#75414b;box-shadow:0 10px 28px #08030770;
+}
+body[data-theme="christmas"] .nav{background:#21121cf2;border-color:#8c5b4b;box-shadow:0 0 25px #d49a4c18}
+body[data-theme="christmas"] .nav button{color:#f6d9c6}
+body[data-theme="christmas"] .home-topline .pill{background:#d8ad5522;border-color:#d9b65e;color:#f6d78a}
+body[data-theme="christmas"] .home-hero{
+ margin-top:14px;padding-top:56px;border:1px solid #c89b4f88;
+ background:
+ radial-gradient(circle at 90% 25%,#e94b5a42,transparent 29%),
+ radial-gradient(circle at 10% 100%,#1b815333,transparent 42%),
+ linear-gradient(135deg,#5b1829 0%,#351725 50%,#123d2b 100%);
+ box-shadow:0 15px 45px #0006, inset 0 0 35px #e6b65c12;
+}
+body[data-theme="christmas"] .home-hero:before{
+ content:"";position:absolute;left:0;right:0;top:0;height:34px;border-top:3px solid #d8b66a;
+ background:
+ radial-gradient(circle at 5% 75%,#ff5d55 0 5px,transparent 6px),
+ radial-gradient(circle at 15% 82%,#ffdf84 0 5px,transparent 6px),
+ radial-gradient(circle at 25% 75%,#58d99a 0 5px,transparent 6px),
+ radial-gradient(circle at 35% 82%,#ff5d55 0 5px,transparent 6px),
+ radial-gradient(circle at 45% 75%,#ffdf84 0 5px,transparent 6px),
+ radial-gradient(circle at 55% 82%,#58d99a 0 5px,transparent 6px),
+ radial-gradient(circle at 65% 75%,#ff5d55 0 5px,transparent 6px),
+ radial-gradient(circle at 75% 82%,#ffdf84 0 5px,transparent 6px),
+ radial-gradient(circle at 85% 75%,#58d99a 0 5px,transparent 6px),
+ radial-gradient(circle at 95% 82%,#ff5d55 0 5px,transparent 6px);
+ filter:drop-shadow(0 0 6px #ffe28b);animation:festiveGlow 2.8s ease-in-out infinite alternate;
+}
+body[data-theme="christmas"] .home-hero:after{
+ content:"🎄  🎁  ⛄";position:absolute;right:14px;top:40px;font-size:25px;letter-spacing:2px;
+ filter:drop-shadow(0 3px 5px #0008);animation:festiveFloat 4s ease-in-out infinite;
+}
+body[data-theme="christmas"] .home-hero .eyebrow{color:#ffdc8b}
+body[data-theme="christmas"] .home-hero h1{max-width:80%;text-shadow:0 2px 12px #0006}
+body[data-theme="christmas"] .home-year-ring{border-color:#f5d27a}
+body[data-theme="christmas"] .home-quick button{background:linear-gradient(145deg,#48202d,#203b2c);border-color:#8d594b;box-shadow:0 5px 15px #0003}
+body[data-theme="christmas"] .home-quick button span{filter:drop-shadow(0 0 5px #ffd77a)}
+body[data-theme="christmas"] .day-quest-card{border-color:#bd8a4e;background:radial-gradient(ellipse at 100% 0%,#dfb34a28,transparent 42%),linear-gradient(135deg,#3b1b29,#172d22);box-shadow:0 14px 35px #0005}
+body[data-theme="christmas"] .quest-score{background:linear-gradient(145deg,#e9bf65,#a76b34);color:#2d1720}
+body[data-theme="christmas"] .quest-stop.is-done{background:linear-gradient(145deg,#48ce8d,#16875c);border-color:#9af0bd;box-shadow:0 0 17px #57e6a277}
+body[data-theme="christmas"] .quest-stop.is-next{border-color:#ffd777;box-shadow:0 0 18px #f5c85b77}
+body[data-theme="christmas"] .quest-add{background:linear-gradient(110deg,#e84b5b,#b52643);color:white}
+body[data-theme="christmas"] .quest-reward{background:#f3ca6920;border-color:#d6aa5a66}
+body[data-theme="christmas"] .page#home{position:relative}
+body[data-theme="christmas"] .page#home:before{
+ content:"";pointer-events:none;position:fixed;inset:0;z-index:0;opacity:.5;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff 99%,transparent),radial-gradient(2px 2px at 80px 120px,#fff 99%,transparent),radial-gradient(1.5px 1.5px at 150px 70px,#fff 99%,transparent),radial-gradient(2px 2px at 220px 180px,#fff 99%,transparent);
+ background-size:260px 220px;animation:snowFall 12s linear infinite;
+}
+body[data-theme="christmas"] .page#home>*{position:relative;z-index:1}
+body[data-theme="christmas"] .daily-diary{border-color:#8b6247}
+body[data-theme="christmas"] .btn:not(.ghost){background:linear-gradient(110deg,#b92e47,#e45a5b)}
+@keyframes festiveGlow{0%{opacity:.65;filter:drop-shadow(0 0 3px #ffe28b)}100%{opacity:1;filter:drop-shadow(0 0 10px #ffe28b)}}
+@keyframes festiveFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes snowFall{from{background-position:0 -220px}to{background-position:0 440px}}
+@media(prefers-reduced-motion:reduce){body[data-theme="christmas"] .home-hero:before,body[data-theme="christmas"] .home-hero:after,body[data-theme="christmas"] .page#home:before{animation:none}}
+/* Daily quest route */
+.day-quest-card{margin:9px 0 16px;padding:17px;border-radius:25px;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));background:radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 22%,transparent),transparent 48%),linear-gradient(135deg,var(--panel),var(--panel2));box-shadow:0 12px 30px #0002;overflow:hidden}
+.quest-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.quest-eyebrow{font-size:9px;letter-spacing:1.5px;font-weight:950;color:var(--accent)}.quest-top h2{margin:4px 0 5px;font-size:21px;letter-spacing:-.5px}.quest-top p{margin:0;color:var(--muted);font-size:10px;line-height:1.45;max-width:230px}
+.quest-score{width:70px;height:70px;flex:0 0 70px;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--accent),var(--violet));color:white;box-shadow:0 8px 20px color-mix(in srgb,var(--accent) 28%,transparent);transform:rotate(3deg)}.quest-score b{font-size:21px}.quest-score small{font-size:7px;font-weight:950;letter-spacing:1px}
+.quest-route-wrap{overflow-x:auto;scrollbar-width:none;margin:20px -3px 13px;padding:4px 3px 9px}.quest-route{display:flex;align-items:flex-start;min-width:max-content;gap:0}
+.quest-stop{position:relative;z-index:1;width:68px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+.quest-stop-icon{width:39px;height:39px;border-radius:14px;display:grid;place-items:center;background:var(--panel);border:1.5px solid var(--line);color:var(--muted);font-size:16px;font-weight:950;box-shadow:0 4px 10px #0002;transition:transform .25s,box-shadow .25s}
+.quest-stop small{max-width:65px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8px;color:var(--muted);font-weight:850}
+.quest-stop.is-done .quest-stop-icon{background:linear-gradient(145deg,#23c78b,#12815d);border-color:#8cf0b8;color:#fff;transform:translateY(-3px) rotate(-5deg);box-shadow:0 0 18px #28c98a66}
+.quest-stop.is-next .quest-stop-icon{border-color:var(--accent);color:var(--accent);animation:questPulse 1.6s infinite;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent)}
+.quest-stop.is-locked .quest-stop-icon{opacity:.45;border-style:dashed}
+.quest-path-line{width:17px;height:3px;flex:0 0 17px;margin-top:18px;border-radius:9px;background:linear-gradient(90deg,var(--line),var(--muted));opacity:.55}
+.quest-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.quest-next{font-size:10px;font-weight:850;color:var(--txt);min-width:0;flex:1}.quest-add{border:0;border-radius:13px;padding:10px 12px;background:linear-gradient(110deg,var(--accent),var(--violet));color:white;font-size:10px;font-weight:950;white-space:nowrap;box-shadow:0 5px 13px #0002}
+.quest-reward{display:flex;align-items:center;gap:10px;margin-top:13px;padding:10px 12px;border-radius:15px;background:color-mix(in srgb,var(--accent) 10%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 24%,var(--line))}
+.quest-reward>span{font-size:23px}.quest-reward b,.quest-reward small{display:block}.quest-reward b{font-size:11px}.quest-reward small{font-size:9px;color:var(--muted);margin-top:3px;line-height:1.4}
+@keyframes questPulse{50%{transform:scale(1.08);box-shadow:0 0 0 8px color-mix(in srgb,var(--accent) 6%,transparent)}}
+@media(prefers-reduced-motion:reduce){.quest-stop.is-next .quest-stop-icon{animation:none}}
 </style></head><body data-theme="graphite"><script>
 /* Restore the chosen appearance before the page is painted. */
 (()=>{let saved='';try{saved=localStorage.getItem('lifeTheme')||''}catch(e){}if(!saved){try{saved=sessionStorage.getItem('lifeTheme')||''}catch(e){}}if(!saved){let m=document.cookie.match(/(?:^|; )lifeTheme=([^;]+)/);if(m)saved=decodeURIComponent(m[1])}if(['beige','white','black','graphite','forest','ocean','lavender','rose'].includes(saved))document.body.dataset.theme=saved})();
 </script><main class="app">
 <header class="top"><div><div class="brand">2027 <span>LIFE</span></div><div class="tiny">ТВОЙ ГОД. ТВОИ РЕШЕНИЯ.</div></div><button class="btn sm" onclick="go('profile')">◉ Профиль</button></header>
 <section class="page active" id="home">
-<div class="home-topline"><div><div class="home-kicker" id="homeGreeting">ТВОЙ НОВЫЙ ДЕНЬ</div><div class="home-date" id="dateLabel"></div></div><span class="pill">✦ 2027 LIFE</span></div><div class="day-progress-card"><div class="day-progress-copy"><div class="eyebrow">РИТМ СЕГОДНЯ</div><strong>Твой день по шагам</strong><span id="dayProgressCaption">Добавь планы — здесь будет виден ход дня.</span><div class="day-progress-segments" id="dayProgressSegments"></div><button class="day-progress-add" onclick="addTask()">＋ Добавить план</button></div><div class="day-progress-number"><b id="dayProgressPct">0%</b><small>ВЫПОЛНЕНО</small></div></div>
+<div class="home-topline"><div><div class="home-kicker" id="homeGreeting">ТВОЙ НОВЫЙ ДЕНЬ</div><div class="home-date" id="dateLabel"></div></div><span class="pill">✦ 2027 LIFE</span></div><div class="day-quest-card">
+  <div class="quest-top"><div><div class="quest-eyebrow">ТВОЯ МИССИЯ НА СЕГОДНЯ</div><h2>Маршрут дня</h2><p id="dayProgressCaption">Каждая выполненная задача зажигает следующий этап.</p></div><div class="quest-score"><b id="dayProgressPct">0%</b><small>ПРОЙДЕНО</small></div></div>
+  <div class="quest-route-wrap"><div class="quest-route" id="dayProgressSegments"></div></div>
+  <div class="quest-bottom"><div class="quest-next" id="questNext">🚩 Первая точка ждёт тебя</div><button class="quest-add" onclick="addTask()">＋ Добавить задачу</button></div>
+  <div class="quest-reward" id="questReward"><span>✦</span><div><b>Твой следующий рубеж</b><small>Выполни первую задачу — и маршрут начнёт оживать.</small></div></div>
+</div>
 <div class="home-hero"><div class="eyebrow">ТВОЙ ГОД — ТВОЯ ИСТОРИЯ</div><h1 id="homeHeroTitle">Создай год, которым будешь гордиться.</h1><p class="home-hero-copy" id="homeHeroSubtitle">Большие перемены начинаются с небольших действий сегодня.</p><div class="home-progress-row"><div class="home-progress-meta"><strong id="homeYearLabel">0%</strong><span id="homeYearMeta">Подготовка к 2027 году</span></div><div class="home-year-ring" id="homeYearRing"><span id="homeYearPercent">0%</span></div></div><div class="home-mini-stats"><div class="home-mini-stat"><b id="homeDayNumber">—</b><span>день года</span></div><div class="home-mini-stat"><b id="homeDaysLeft">—</b><span id="homeDaysCaption">до старта</span></div><div class="home-mini-stat"><b id="homeTasksStat">0/0</b><span>план на сегодня</span></div></div></div>
 <div class="home-quick"><button onclick="addTask()"><span>＋</span>Добавить задачу</button><button onclick="startTodayCamera()"><span>📸</span>Сохранить момент</button><button onclick="go('workouts')"><span>🏋️</span>К тренировке</button></div>
 <div class="home-section-head"><h2>Сегодня под контролем</h2><span class="tiny" id="homeTodayStatus">Начни с одного дела</span></div>
@@ -437,7 +526,7 @@ $('goalName').value=d.goal;$('goalTarget').value=d.target||'';$('goalText').text
 const LIFE_THEMES=['beige','white','black','graphite','forest','ocean','lavender','rose','christmas'];
 function saveThemeChoice(name){try{localStorage.setItem('lifeTheme',name)}catch(e){}try{sessionStorage.setItem('lifeTheme',name)}catch(e){}try{document.cookie='lifeTheme='+encodeURIComponent(name)+'; Max-Age=31536000; Path=/; SameSite=Lax'}catch(e){}}
 function readThemeChoice(){let name='';try{name=localStorage.getItem('lifeTheme')||''}catch(e){}if(!LIFE_THEMES.includes(name)){try{name=sessionStorage.getItem('lifeTheme')||''}catch(e){}}if(!LIFE_THEMES.includes(name)){try{let m=document.cookie.match(/(?:^|; )lifeTheme=([^;]+)/);name=m?decodeURIComponent(m[1]):''}catch(e){}}return LIFE_THEMES.includes(name)?name:'graphite'}
-function applyThemeChoice(name){if(!LIFE_THEMES.includes(name))name='graphite';document.body.dataset.theme=name;let meta=document.querySelector('meta[name="theme-color"]');if(meta){let colors={beige:'#eee7da',white:'#f2f5fa',black:'#08090b',graphite:'#252a30',forest:'#101e19',ocean:'#0c1c2b',lavender:'#211b2b',rose:'#281a21',christmas:'#10251e'};meta.setAttribute('content',colors[name])}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===name));return name}
+function applyThemeChoice(name){if(!LIFE_THEMES.includes(name))name='graphite';document.body.dataset.theme=name;let meta=document.querySelector('meta[name="theme-color"]');if(meta){let colors={beige:'#eee7da',white:'#f2f5fa',black:'#08090b',graphite:'#252a30',forest:'#101e19',ocean:'#0c1c2b',lavender:'#211b2b',rose:'#281a21',christmas:'#4b1828'};meta.setAttribute('content',colors[name])}document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===name));return name}
 function setTheme(name){if(!LIFE_THEMES.includes(name))name='beige';saveThemeChoice(name);applyThemeChoice(name);toast('Тема сохранена')}
 function loadTheme(){let name=readThemeChoice();applyThemeChoice(name)}
 window.addEventListener('pageshow',()=>loadTheme());
@@ -447,7 +536,22 @@ function loadPalette(){let name=localStorage.lifePalette||'violet',palettes={vio
 function currentDailyDiary(){d.mindMaps=d.mindMaps||{};let old=d.mindMaps[today()]||{};if(!('thoughts'in old)&&('center'in old||'branches'in old)){old={thoughts:[old.center||'',...(old.branches||[])].filter(Boolean).join(' · '),idea:''};d.mindMaps[today()]=old}return {thoughts:old.thoughts||'',idea:old.idea||''}}
 function renderDailyDiary(){let m=currentDailyDiary();if($('diaryThoughts')&&document.activeElement!==$('diaryThoughts'))$('diaryThoughts').value=m.thoughts;if($('diaryIdea')&&document.activeElement!==$('diaryIdea'))$('diaryIdea').value=m.idea}
 function saveDailyDiary(){d.mindMaps=d.mindMaps||{};d.mindMaps[today()]={thoughts:$('diaryThoughts').value.trim(),idea:$('diaryIdea').value.trim()};persist();$('diarySavedHint').textContent='Сохранено · '+new Date().toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});toast('Запись дня сохранена')}
-function renderDayProgress(){let host=$('dayProgressSegments');if(!host)return;let tasks=d.tasks.filter(x=>x.date===today()),done=tasks.filter(x=>x.done).length,total=tasks.length,p=total?Math.round(done/total*100):0;$('dayProgressPct').textContent=p+'%';$('dayProgressCaption').textContent=total?`${done} из ${total} планов закрыто · ${total-done} осталось`:'Планы дня появятся здесь по мере добавления.';host.innerHTML=total?tasks.slice(0,8).map((t,i)=>`<span class="day-segment ${t.done?'is-done':''}" title="${esc(t.name)}"><i>${t.done?'✓':String(i+1).padStart(2,'0')}</i></span>`).join('')+(total>8?`<span class="day-segment day-segment-more">+${total-8}</span>`:''):'<span class="day-segment is-empty"></span><span class="day-segment is-empty"></span><span class="day-segment is-empty"></span><span class="day-segment is-empty"></span><span class="day-segment is-empty"></span>'}
+function renderDayProgress(){
+ let host=$('dayProgressSegments');if(!host)return;
+ let tasks=d.tasks.filter(x=>x.date===today()),done=tasks.filter(x=>x.done).length,total=tasks.length,p=total?Math.round(done/total*100):0;
+ $('dayProgressPct').textContent=p+'%';
+ $('dayProgressCaption').textContent=total?`${done} из ${total} этапов пройдены · ${total-done} впереди`:'Добавь планы — превратим их в маршрут с достижениями.';
+ let visible=Math.max(5,Math.min(10,total||5)),nodes=[];
+ for(let i=0;i<visible;i++){
+   let task=tasks[i],complete=!!(task&&task.done),next=!complete&&tasks.slice(0,i).every(t=>t.done);
+   nodes.push(`<div class="quest-stop ${complete?'is-done':''} ${next?'is-next':''} ${!task?'is-locked':''}"><span class="quest-stop-icon">${complete?'✓':task?'✦':'·'}</span><small>${task?esc(task.name):i===0&&!total?'СТАРТ':'ЭТАП '+(i+1)}</small></div>`);
+ }
+ host.innerHTML=nodes.join('<span class="quest-path-line"></span>');
+ let nextIndex=tasks.findIndex(t=>!t.done),nextTask=nextIndex>=0?tasks[nextIndex]:null;
+ $('questNext').textContent=!total?'🚩 Добавь первую задачу':nextTask?`🎯 Следующая цель: ${nextTask.name}`:'🏆 Все задачи на сегодня выполнены!';
+ let milestone=done===0?'Выполни первую задачу и зажги маршрут.':done<3?`Ещё ${3-done} — первая серия из трёх!`:done<5?`Классный темп. Ещё ${5-done} — рубеж 5 выполнений.`:done<8?`Уже ${done}! Следующий рубеж — 8 выполнений.`:`Сильный день: ${done} задач закрыто. Продолжай в своём темпе.`;
+ $('questReward').innerHTML=`<span>${done>=8?'🏆':done>=5?'⭐':done>=3?'🔥':'✦'}</span><div><b>${done>=8?'Большой день':done>=5?'Пять шагов позади':done>=3?'Серия началась':'Твой следующий рубеж'}</b><small>${milestone}</small></div>`;
+}
 function renderHome(){
   renderDailyDiary();renderDayProgress();
   const now=new Date(),yr=now.getFullYear(),startYear=new Date(2027,0,1),endYear=new Date(2028,0,1),todayDate=new Date(yr,now.getMonth(),now.getDate());
