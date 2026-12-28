@@ -16,14 +16,14 @@ jobs:
 
       - name: Unpack application
         run: |
-          unzip -o 2027_LIFE_v39.zip -d .
-          rm 2027_LIFE_v39.zip
+          unzip -o 2027_LIFE_v40.zip -d .
+          rm 2027_LIFE_v40.zip
 
       - name: Save application files
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git diff --cached --quiet || git commit -m "Install 2027 LIFE v39"
+          git diff --cached --quiet || git commit -m "Install 2027 LIFE v40"
           git push
 
