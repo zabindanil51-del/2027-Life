@@ -700,6 +700,19 @@ function showJan30ProgramOffer(){if(today()<'2026-12-29'||today()>'2027-01-30')r
 function acceptJan30Program(){if(localStorage.getItem(JAN30_PROGRAM_DECISION_KEY))return closeJan30ProgramOffer();const plan=jan30ProgramDays();const existing=new Set(d.tasks.map(t=>String(t.id)));const freshTasks=plan.filter(t=>!existing.has(String(t.id)));d.tasks.push(...freshTasks);localStorage.setItem(JAN30_PROGRAM_DECISION_KEY,'accepted');persist();closeJan30ProgramOffer();renderAll();toast('Программа добавлена: отдельные ежедневные задачи до 30 января');}
 function declineJan30Program(){localStorage.setItem(JAN30_PROGRAM_DECISION_KEY,'declined');closeJan30ProgramOffer();toast('Предложение больше не появится');}
 function closeJan30ProgramOffer(){const el=$('jan30ProgramOffer');if(el)el.classList.add('hidden')}
+// v47: migrate any accepted older challenge into independent daily exercise tasks.
+function repairJan30ProgramTasks(){
+ if(localStorage.getItem(JAN30_PROGRAM_DECISION_KEY)!=='accepted')return false;
+ const expected=jan30ProgramDays();
+ const old=d.tasks.filter(t=>t.program==='jan30');
+ const oldById=new Map(old.map(t=>[String(t.id),t]));
+ const repaired=expected.map(t=>{const prev=oldById.get(String(t.id));return {...t,done:prev?!!prev.done:false,completedAt:prev?.completedAt||null};});
+ const before=JSON.stringify(old);
+ if(before===JSON.stringify(repaired)&&old.length===expected.length)return false;
+ d.tasks=[...d.tasks.filter(t=>t.program!=='jan30'),...repaired];
+ localStorage.setItem('life2027v3',JSON.stringify(d));
+ return true;
+}
 function addTask(){let n=prompt('Что нужно сделать?');if(n?.trim()){let dt=prompt('На какую дату? ГГГГ-ММ-ДД',today())||today();d.tasks.push({id:Date.now(),name:n.trim(),date:/^\d{4}-\d{2}-\d{2}$/.test(dt)?dt:today(),done:false,origin:'day'});persist()}}
 function addTaskForDate(){let n=prompt('Задача на '+selectedDate+':');if(n?.trim()){d.tasks.push({id:Date.now(),name:n.trim(),date:selectedDate,done:false,origin:'calendar'});persist();renderCalendar()}}
 let pendingCompletion=null;
@@ -1090,6 +1103,7 @@ document.querySelectorAll('.choice input').forEach(i=>i.addEventListener('change
     }
     photosCache=await mediaAll();
     await applyLaunchReset();
+    repairJan30ProgramTasks();
   }catch(e){
     console.warn('Ошибка начальной загрузки данных',e);
     toast('Не удалось полностью загрузить сохранённые данные');
